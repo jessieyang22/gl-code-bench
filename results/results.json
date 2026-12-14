@@ -1,0 +1,264 @@
+{
+  "train_years": [
+    2025,
+    2026
+  ],
+  "test_years": [
+    2027
+  ],
+  "train_lines": 757844,
+  "test_lines": 150474,
+  "n_accounts_train": 233,
+  "test_accounts_unseen_in_train": 1,
+  "methods": {
+    "1 global majority": {
+      "lines": 150474,
+      "line_acc": 0.1552028921940003,
+      "dollar_acc": 0.023132774452380284
+    },
+    "2 dept majority": {
+      "lines": 150474,
+      "line_acc": 0.32606297433443654,
+      "dollar_acc": 0.10491993198903028
+    },
+    "3 vendor majority": {
+      "lines": 150474,
+      "line_acc": 0.7080093570982362,
+      "dollar_acc": 0.8127238586585893
+    },
+    "4 vendor+dept majority": {
+      "lines": 150474,
+      "line_acc": 0.7688570782992411,
+      "dollar_acc": 0.87158397800019
+    },
+    "5 PO history, then vendor+dept": {
+      "lines": 150474,
+      "line_acc": 0.7710435025319989,
+      "dollar_acc": 0.8813743744493293
+    },
+    "6 method 5 + name model for new vendors": {
+      "lines": 150474,
+      "line_acc": 0.771402368515491,
+      "dollar_acc": 0.8824545903102765
+    }
+  },
+  "segments": {
+    "Non-PO, new vendor": {
+      "share_lines": 0.001913951911958212,
+      "share_dollars": 0.0006269285862178944,
+      "lines": 288,
+      "line_acc": 0.5694444444444444,
+      "dollar_acc": 0.21264849356549828
+    },
+    "Non-PO, vendor always 1 account": {
+      "share_lines": 0.0278652790515305,
+      "share_dollars": 0.01117896002986074,
+      "lines": 4193,
+      "line_acc": 0.9759122346768424,
+      "dollar_acc": 0.9895032726374419
+    },
+    "Non-PO, vendor used 2+ accounts": {
+      "share_lines": 0.050540292675146536,
+      "share_dollars": 0.048568559693564335,
+      "lines": 7605,
+      "line_acc": 0.8578566732412887,
+      "dollar_acc": 0.9558407486100609
+    },
+    "PO line, PO seen before": {
+      "share_lines": 0.0400667224902641,
+      "share_dollars": 0.08977679890474775,
+      "lines": 6029,
+      "line_acc": 0.9577044285951236,
+      "dollar_acc": 0.9890043808136895
+    },
+    "PO line, new PO, known vendor": {
+      "share_lines": 0.8753206534019166,
+      "share_dollars": 0.8413066468581691,
+      "lines": 131713,
+      "line_acc": 0.7545041112114977,
+      "dollar_acc": 0.8729126436902891
+    },
+    "PO line, new PO, new vendor": {
+      "share_lines": 0.004293100469184045,
+      "share_dollars": 0.00854210592744011,
+      "lines": 646,
+      "line_acc": 0.22291021671826625,
+      "dollar_acc": 0.19421349242152364
+    }
+  },
+  "coverage": {
+    "all lines": {
+      "95%": {
+        "auto_post_share_lines": 0.6414795911586054,
+        "auto_post_share_dollars": 0.7608927932982545,
+        "conf_threshold": 0.8160919540229885
+      },
+      "97%": {
+        "auto_post_share_lines": 0.5375546606058189,
+        "auto_post_share_dollars": 0.6289530597872605,
+        "conf_threshold": 0.922077922077922
+      },
+      "99%": {
+        "auto_post_share_lines": 1.9936999082898044e-05,
+        "auto_post_share_dollars": 1.7474311062106947e-06,
+        "conf_threshold": 1.0
+      }
+    },
+    "non-PO lines": {
+      "95%": {
+        "auto_post_share_lines": 0.8361740857190137,
+        "auto_post_share_dollars": 0.316431335595076,
+        "conf_threshold": 0.8759902991107518
+      },
+      "97%": {
+        "auto_post_share_lines": 0.6500910143968228,
+        "auto_post_share_dollars": 0.313228219559787,
+        "conf_threshold": 0.8759902991107518
+      },
+      "99%": {
+        "auto_post_share_lines": 0.018368360086049976,
+        "auto_post_share_dollars": 0.005746290498364213,
+        "conf_threshold": 1.0
+      }
+    }
+  },
+  "coarse": {
+    "lines": 150474,
+    "line_acc": 0.8560216382896713,
+    "dollar_acc": 0.936158928414842
+  },
+  "top_confusions": [
+    {
+      "true": "549990 Other Materials & Supplies",
+      "pred": "544990 Other Hosp, Clinics&Lab Supply",
+      "lines": 2814
+    },
+    {
+      "true": "544410 Medical Supplies",
+      "pred": "544990 Other Hosp, Clinics&Lab Supply",
+      "lines": 2679
+    },
+    {
+      "true": "552115 Sales-Use Tax",
+      "pred": "544990 Other Hosp, Clinics&Lab Supply",
+      "lines": 1959
+    },
+    {
+      "true": "544610 Pharmaceutical",
+      "pred": "544990 Other Hosp, Clinics&Lab Supply",
+      "lines": 1307
+    },
+    {
+      "true": "544510 Minor Medical Equipment",
+      "pred": "544990 Other Hosp, Clinics&Lab Supply",
+      "lines": 1196
+    },
+    {
+      "true": "549510 Other Office Supplies",
+      "pred": "544990 Other Hosp, Clinics&Lab Supply",
+      "lines": 1009
+    },
+    {
+      "true": "545990 Other Safety Expenses",
+      "pred": "544990 Other Hosp, Clinics&Lab Supply",
+      "lines": 716
+    },
+    {
+      "true": "542810 Small Tools And Intruments",
+      "pred": "542210 Hardware",
+      "lines": 585
+    },
+    {
+      "true": "549500 Office Supply-Citywide Contrac",
+      "pred": "549510 Other Office Supplies",
+      "lines": 393
+    },
+    {
+      "true": "549710 Physical Collections-LIB Only",
+      "pred": "552115 Sales-Use Tax",
+      "lines": 385
+    },
+    {
+      "true": "543310 Vehicle Parts-Supplies",
+      "pred": "535990 Other Current Expenses",
+      "lines": 357
+    },
+    {
+      "true": "530510 Payments For Polling Locations",
+      "pred": "527100 Payments To Poll Workers",
+      "lines": 352
+    }
+  ],
+  "in_sample_ceiling_vendor_dept": 0.7815328748396768,
+  "oracle_ceiling_on_test_vendor_dept": 0.812087137977325,
+  "sales_use_tax_lines": {
+    "lines": 2760,
+    "share_of_misses": 0.066428280713995
+  },
+  "test_share_lines_vendor_multi_account": 0.9659276685673273,
+  "in_sample_ceiling_vendor_dept_program_fund": 0.8059759000533091,
+  "robustness_fy25_to_fy26": {
+    "1 global majority": {
+      "lines": 370827,
+      "line_acc": 0.1416159017547266,
+      "dollar_acc": 0.022362370918661768
+    },
+    "2 dept majority": {
+      "lines": 370827,
+      "line_acc": 0.3010864904659046,
+      "dollar_acc": 0.12224439018628967
+    },
+    "3 vendor majority": {
+      "lines": 370827,
+      "line_acc": 0.6867218406426716,
+      "dollar_acc": 0.796656615711677
+    },
+    "4 vendor+dept majority": {
+      "lines": 370827,
+      "line_acc": 0.7379505807290192,
+      "dollar_acc": 0.8303221937813035
+    },
+    "5 PO history, then vendor+dept": {
+      "lines": 370827,
+      "line_acc": 0.7414238984755694,
+      "dollar_acc": 0.8489253114756541
+    },
+    "6 method 5 + name model for new vendors": {
+      "lines": 370827,
+      "line_acc": 0.7414238984755694,
+      "dollar_acc": 0.8489253114756541
+    }
+  },
+  "all_payment_lines_fy27": {
+    "1 global majority": {
+      "lines": 208046,
+      "line_acc": 0.11225402074541208,
+      "dollar_acc": 0.008576076983659081
+    },
+    "2 dept majority": {
+      "lines": 208046,
+      "line_acc": 0.35361891120233024,
+      "dollar_acc": 0.14574312313244298
+    },
+    "3 vendor majority": {
+      "lines": 208046,
+      "line_acc": 0.6351816425213654,
+      "dollar_acc": 0.5204480765703626
+    },
+    "4 vendor+dept majority": {
+      "lines": 208046,
+      "line_acc": 0.7486613537390769,
+      "dollar_acc": 0.5967423633277171
+    },
+    "5 PO history, then vendor+dept": {
+      "lines": 208046,
+      "line_acc": 0.7502715745556271,
+      "dollar_acc": 0.6003538473190059
+    },
+    "6 method 5 + name model for new vendors": {
+      "lines": 208046,
+      "line_acc": 0.7502715745556271,
+      "dollar_acc": 0.6003538473190059
+    }
+  }
+}
